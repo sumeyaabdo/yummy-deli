@@ -3,6 +3,7 @@ import com.pluralsight.models.Order;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Drink;
 import com.pluralsight.models.Chips;
+import com.pluralsight.util.ReceiptWriter;
 
 import java.util.Scanner;
 
@@ -596,6 +597,8 @@ public class UserInterface {
         // Determine whether the order is finished
         switch (choice) {
             case "1":
+                // Save the receipt when the customer confirms the order
+                ReceiptWriter.saveReceipt(order);
                 System.out.println("Order confirmed!");
                 return true;
             case "0":
