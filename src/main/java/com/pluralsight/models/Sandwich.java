@@ -163,5 +163,34 @@ public class Sandwich {
         System.out.printf("Price: $%.2f%n", getPrice());
     }
 
+    // Provide access to sandwich ingredients for receipt generation
+    public ArrayList<String> getMeats() {
+        return meats;
+    }
+
+    public ArrayList<String> getExtraMeats() {
+        return extraMeats;
+    }
+
+    public ArrayList<String> getCheeses() {
+        return cheeses;
+    }
+
+    public ArrayList<String> getExtraCheeses() {
+        return extraCheeses;
+    }
+
+    public ArrayList<String> getRegularToppings() {
+        return regularToppings;
+    }
+
+    public ArrayList<String> getSauces() {
+        return sauces;
+    }
+
+    public ArrayList<String> getSides() {
+        return sides;
+    }
+
 
 }
