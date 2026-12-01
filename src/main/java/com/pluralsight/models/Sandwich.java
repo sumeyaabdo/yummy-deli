@@ -1,4 +1,5 @@
 package com.pluralsight.models;
+import java.util.ArrayList;
 
 public class Sandwich {
 
@@ -7,11 +8,22 @@ public class Sandwich {
     private int size;
     private boolean toasted;
 
+    // Lists to store the customer's selected toppings
+    private ArrayList<String> meats;
+    private ArrayList<String> cheeses;
+    private ArrayList<String> regularToppings;
+    private ArrayList<String> sauces;
+
     // Constructor to create a sandwich
     public Sandwich(String breadType, int size, boolean toasted) {
         this.breadType = breadType;
         this.size = size;
         this.toasted = toasted;
+        // Initialize empty topping lists for each sandwich
+        this.meats = new ArrayList<>();
+        this.cheeses = new ArrayList<>();
+        this.regularToppings = new ArrayList<>();
+        this.sauces = new ArrayList<>();
 
     }
     // Get the selected bread type
@@ -42,6 +54,26 @@ public class Sandwich {
     // Update the toasted option
     public void setToasted(boolean toasted) {
         this.toasted = toasted;
+    }
+
+    // Add meat to the sandwich
+    public void addMeat(String meat) {
+        meats.add(meat);
+    }
+
+    // Add cheese to the sandwich
+    public void addCheese(String cheese) {
+        cheeses.add(cheese);
+    }
+
+    // Add a regular topping to the sandwich
+    public void addRegularTopping(String topping) {
+        regularToppings.add(topping);
+    }
+
+    // Add sauce to the sandwich
+    public void addSauce(String sauce) {
+        sauces.add(sauce);
     }
 
 }
