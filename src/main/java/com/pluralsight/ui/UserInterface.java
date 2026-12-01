@@ -367,6 +367,33 @@ public class UserInterface {
                     System.out.println("Invalid option. Please try again.");
             }
         }
+
+        // Allow customers to select free sides
+        boolean selectingSides = true;
+
+        while (selectingSides) {
+            System.out.println("\n===== SIDE OPTIONS (FREE) =====");
+            System.out.println("1) Au Jus");
+            System.out.println("2) Sauce");
+            System.out.println("0) Done selecting sides");
+            System.out.print("Select your side: ");
+
+            String sideChoice = scanner.nextLine();
+
+            switch (sideChoice) {
+                case "1":
+                    sandwich.addSide("Au Jus");
+                    break;
+                case "2":
+                    sandwich.addSide("Sauce");
+                    break;
+                case "0":
+                    selectingSides = false;
+                    break;
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 
     // Ask if the customer wants an extra portion of meat
