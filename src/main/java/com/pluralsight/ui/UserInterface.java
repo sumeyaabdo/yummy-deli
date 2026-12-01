@@ -108,5 +108,34 @@ public class UserInterface {
         System.out.println("3) Rye");
         System.out.println("4) Wrap");
         System.out.print("Select your bread: ");
+
+        // Read the customer's bread selection
+        String breadChoice = scanner.nextLine();
+        String breadType;
+
+        switch (breadChoice) {
+            case "1":
+                breadType = "White";
+                break;
+
+            case "2":
+                breadType = "Wheat";
+                break;
+
+            case "3":
+                breadType = "Rye";
+                break;
+
+            case "4":
+                breadType = "Wrap";
+                break;
+
+            default:
+                System.out.println("Invalid bread selection. Please try again.");
+                return;
+        }
+
+// Display the selected bread
+        System.out.println("Selected bread: " + breadType);
     }
 }
