@@ -43,17 +43,51 @@ public class UserInterface {
         }
     }
 
-    // Display the available options for a new order
+    // Display the order menu until checkout or cancellation
     public void displayOrderMenu() {
-        System.out.println();
-        System.out.println("==========================");
-        System.out.println("       ORDER MENU");
-        System.out.println("==========================");
-        System.out.println("1) Add Sandwich");
-        System.out.println("2) Add Drink");
-        System.out.println("3) Add Chips");
-        System.out.println("4) Checkout");
-        System.out.println("0) Cancel Order");
-        System.out.print("Please select an option: ");
+        boolean ordering = true;
+
+        while (ordering) {
+            System.out.println();
+            System.out.println("==========================");
+            System.out.println("       ORDER MENU");
+            System.out.println("==========================");
+            System.out.println("1) Add Sandwich");
+            System.out.println("2) Add Drink");
+            System.out.println("3) Add Chips");
+            System.out.println("4) Checkout");
+            System.out.println("0) Cancel Order");
+            System.out.print("Please select an option: ");
+
+            // Read the customer's order selection
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.println("Adding sandwich...");
+                    break;
+
+                case "2":
+                    System.out.println("Adding drink...");
+                    break;
+
+                case "3":
+                    System.out.println("Adding chips...");
+                    break;
+
+                case "4":
+                    System.out.println("Checking out...");
+                    ordering = false;
+                    break;
+
+                case "0":
+                    System.out.println("Order canceled.");
+                    ordering = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 }
