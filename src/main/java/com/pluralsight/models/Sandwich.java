@@ -136,5 +136,10 @@ public class Sandwich {
                 return 0.0;
         }
     }
+    // Calculate the final sandwich price including premium toppings
+    public double getPrice() {
+        return getBasePrice() + getMeatPrice() + getCheesePrice();
+    }
+
 
 }
