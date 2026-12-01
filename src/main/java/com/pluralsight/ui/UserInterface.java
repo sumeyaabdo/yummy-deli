@@ -584,5 +584,22 @@ public class UserInterface {
         }
         System.out.println("\n===== CHECKOUT =====");
         order.displayDetails();
+        // Ask the customer to confirm or cancel the order
+        System.out.println("\n1) Confirm Order");
+        System.out.println("0) Cancel Order");
+        System.out.print("Please select an option: ");
+
+        String choice = scanner.nextLine();
+
+        switch (choice) {
+            case "1":
+                System.out.println("Order confirmed!");
+                break;
+            case "0":
+                System.out.println("Order canceled.");
+                break;
+            default:
+                System.out.println("Invalid option. Please try again.");
+        }
     }
 }
