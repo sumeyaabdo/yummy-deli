@@ -1,4 +1,6 @@
 package com.pluralsight.ui;
+import com.pluralsight.models.Order;
+import com.pluralsight.models.Sandwich;
 
 import java.util.Scanner;
 
@@ -46,6 +48,10 @@ public class UserInterface {
 
     // Display the order menu until checkout or cancellation
     public void displayOrderMenu() {
+
+        // Create an empty order for each new customer order
+        Order order = new Order();
+
         boolean ordering = true;
 
         while (ordering) {
@@ -65,7 +71,7 @@ public class UserInterface {
 
             switch (choice) {
                 case "1":
-                    System.out.println("Adding sandwich...");
+                    addSandwich(order);
                     break;
 
                 case "2":
@@ -90,5 +96,17 @@ public class UserInterface {
                     System.out.println("Invalid option. Please try again.");
             }
         }
+    }
+    // Allow the customer to customize a sandwich
+    public void addSandwich(Order order) {
+        System.out.println();
+        System.out.println("===== CUSTOMIZE YOUR SANDWICH =====");
+
+        // Display available bread options
+        System.out.println("1) White");
+        System.out.println("2) Wheat");
+        System.out.println("3) Rye");
+        System.out.println("4) Wrap");
+        System.out.print("Select your bread: ");
     }
 }
