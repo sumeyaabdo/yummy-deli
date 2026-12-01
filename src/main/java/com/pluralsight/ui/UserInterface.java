@@ -248,15 +248,19 @@ public class UserInterface {
             switch (cheeseChoice) {
                 case "1":
                     sandwich.addCheese("American");
+                    askExtraCheese(sandwich, "American");
                     break;
                 case "2":
                     sandwich.addCheese("Provolone");
+                    askExtraCheese(sandwich, "Provolone");
                     break;
                 case "3":
                     sandwich.addCheese("Cheddar");
+                    askExtraCheese(sandwich, "Cheddar");
                     break;
                 case "4":
                     sandwich.addCheese("Swiss");
+                    askExtraCheese(sandwich, "Swiss");
                     break;
                 case "0":
                     selectingCheese = false;
@@ -275,6 +279,23 @@ public class UserInterface {
 
             if (choice.equalsIgnoreCase("Y")) {
                 sandwich.addExtraMeat(meat);
+                break;
+            } else if (choice.equalsIgnoreCase("N")) {
+                break;
+            } else {
+                System.out.println("Invalid option. Please enter Y or N.");
+            }
+        }
+    }
+
+    // Ask if the customer wants an extra portion of cheese
+    public void askExtraCheese(Sandwich sandwich, String cheese) {
+        while (true) {
+            System.out.print("Would you like extra " + cheese + "? (Y/N): ");
+            String choice = scanner.nextLine();
+
+            if (choice.equalsIgnoreCase("Y")) {
+                sandwich.addExtraCheese(cheese);
                 break;
             } else if (choice.equalsIgnoreCase("N")) {
                 break;
