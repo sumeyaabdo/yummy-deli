@@ -168,5 +168,22 @@ public class UserInterface {
 
 // Display the selected sandwich size
         System.out.println("Selected size: " + size + " inches");
+
+        // Ask if the customer wants the sandwich toasted
+        System.out.print("Would you like your sandwich toasted? (Y/N): ");
+        String toastedChoice = scanner.nextLine();
+        boolean toasted;
+
+        if (toastedChoice.equalsIgnoreCase("Y")) {
+            toasted = true;
+        } else if (toastedChoice.equalsIgnoreCase("N")) {
+            toasted = false;
+        } else {
+            System.out.println("Invalid selection. Please try again.");
+            return;
+        }
+
+// Create a sandwich using the customer's selections
+        Sandwich sandwich = new Sandwich(breadType, size, toasted);
     }
 }
