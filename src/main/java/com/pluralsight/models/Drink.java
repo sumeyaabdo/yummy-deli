@@ -11,4 +11,13 @@ public class Drink {
         this.size = size;
         this.flavor = flavor;
     }
+    // Get the selected drink size
+    public String getSize() {
+        return size;
+    }
+
+    // Get the selected drink flavor
+    public String getFlavor() {
+        return flavor;
+    }
 }
