@@ -20,12 +20,12 @@ public class Order {
         this.items = new ArrayList<>();
     }
 
-     // Add a sandwich to the customer's order
-     // Add a sandwich to the order
-     public void addSandwich(Sandwich sandwich) {
-         sandwiches.add(sandwich);
-         items.add(sandwich);
-     }
+    // Add a sandwich to the customer's order
+    // Add a sandwich to the order
+    public void addSandwich(Sandwich sandwich) {
+        sandwiches.add(sandwich);
+        items.add(sandwich);
+    }
 
     // Add a drink to the order
     public void addDrink(Drink drink) {
@@ -39,37 +39,24 @@ public class Order {
         items.add(chip);
     }
 
-     // Calculate the total price of all items in the order
-      public double getTotal() {
-           double total = 0.0;
+    // Calculate the total price of all items in the order
+    public double getTotal() {
+        double total = 0.0;
 
-    for (OrderItem item : items) {
-        total += item.getPrice();
+        for (OrderItem item : items) {
+            total += item.getPrice();
+        }
+
+        return total;
     }
 
-    return total;
-}
 
-
-    // Display all items selected by the customer
+    // Display items in the order the customer added them
     public void displayDetails() {
         System.out.println("===== ORDER SUMMARY =====");
 
-        // Display all sandwiches
-        for (Sandwich sandwich : sandwiches) {
-            sandwich.displayDetails();
-            System.out.println();
-        }
-
-        // Display all drinks
-        for (Drink drink : drinks) {
-            drink.displayDetails();
-            System.out.println();
-        }
-
-        // Display all chips
-        for (Chips chip : chips) {
-            chip.displayDetails();
+        for (OrderItem item : items) {
+            item.displayDetails();
             System.out.println();
         }
 
