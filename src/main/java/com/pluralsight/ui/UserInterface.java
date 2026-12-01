@@ -452,5 +452,27 @@ public class UserInterface {
         System.out.println("2) Medium - $2.50");
         System.out.println("3) Large - $3.00");
         System.out.print("Select your drink size: ");
+
+        // Read and validate the customer's drink size
+        String sizeChoice = scanner.nextLine();
+        String size;
+
+        switch (sizeChoice) {
+            case "1":
+                size = "Small";
+                break;
+            case "2":
+                size = "Medium";
+                break;
+            case "3":
+                size = "Large";
+                break;
+            default:
+                System.out.println("Invalid size selection. Please try again.");
+                return;
+        }
+
+// Display the selected drink size
+        System.out.println("Selected size: " + size);
     }
 }
