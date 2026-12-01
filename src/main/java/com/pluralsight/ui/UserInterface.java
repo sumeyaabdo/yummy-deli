@@ -230,6 +230,41 @@ public class UserInterface {
                     System.out.println("Invalid option. Please try again.");
             }
         }
+        // Allow customers to select multiple cheeses
+        boolean selectingCheese = true;
+
+        while (selectingCheese) {
+            System.out.println("\n===== CHEESE OPTIONS =====");
+            System.out.println("1) American");
+            System.out.println("2) Provolone");
+            System.out.println("3) Cheddar");
+            System.out.println("4) Swiss");
+            System.out.println("0) Done selecting cheese");
+            System.out.print("Select your cheese: ");
+
+            String cheeseChoice = scanner.nextLine();
+
+            // Add the selected cheese to the sandwich
+            switch (cheeseChoice) {
+                case "1":
+                    sandwich.addCheese("American");
+                    break;
+                case "2":
+                    sandwich.addCheese("Provolone");
+                    break;
+                case "3":
+                    sandwich.addCheese("Cheddar");
+                    break;
+                case "4":
+                    sandwich.addCheese("Swiss");
+                    break;
+                case "0":
+                    selectingCheese = false;
+                    break;
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 
     // Ask if the customer wants an extra portion of meat
