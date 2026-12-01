@@ -8,27 +8,35 @@ public class Order {
     private ArrayList<Sandwich> sandwiches;
     private ArrayList<Drink> drinks;
     private ArrayList<Chips> chips;
+    // Store all items in the order they were added
+    private ArrayList<OrderItem> items;
+
 
     // Initialize empty lists when a new order is created
     public Order() {
         this.sandwiches = new ArrayList<>();
         this.drinks = new ArrayList<>();
         this.chips = new ArrayList<>();
+        this.items = new ArrayList<>();
     }
 
      // Add a sandwich to the customer's order
-    public void addSandwich(Sandwich sandwich) {
-        sandwiches.add(sandwich);
-    }
+     // Add a sandwich to the order
+     public void addSandwich(Sandwich sandwich) {
+         sandwiches.add(sandwich);
+         items.add(sandwich);
+     }
 
-     // Add a drink to the customer's order
+    // Add a drink to the order
     public void addDrink(Drink drink) {
         drinks.add(drink);
+        items.add(drink);
     }
 
-     // Add chips to the customer's order
+    // Add chips to the order
     public void addChips(Chips chip) {
         chips.add(chip);
+        items.add(chip);
     }
 
     // Calculate the total price of all items in the order
