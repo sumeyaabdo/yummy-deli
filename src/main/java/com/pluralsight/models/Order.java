@@ -79,4 +79,9 @@ public class Order {
         return chips;
     }
 
+    // Get all items in the order they were added
+    public ArrayList<OrderItem> getItems() {
+        return items;
+    }
+
 }
