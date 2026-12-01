@@ -8,6 +8,7 @@ import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import com.pluralsight.models.Drink;
 import com.pluralsight.models.Chips;
+import com.pluralsight.models.Sandwich;
 
 public class ReceiptWriter {
     // Generate a receipt filename using the current date and time
@@ -34,6 +35,42 @@ public class ReceiptWriter {
             writer.write("------------------------------");
             writer.newLine();
 
+            // Write all sandwiches and their ingredients
+            for (Sandwich sandwich : order.getSandwiches()) {
+                writer.write("Sandwich: " + sandwich.getSize() + " inches");
+                writer.newLine();
+
+                writer.write("Bread: " + sandwich.getBreadType());
+                writer.newLine();
+
+                writer.write("Toasted: " + (sandwich.isToasted() ? "Yes" : "No"));
+                writer.newLine();
+
+                writer.write("Meats: " + sandwich.getMeats());
+                writer.newLine();
+
+                writer.write("Extra Meats: " + sandwich.getExtraMeats());
+                writer.newLine();
+
+                writer.write("Cheeses: " + sandwich.getCheeses());
+                writer.newLine();
+
+                writer.write("Extra Cheeses: " + sandwich.getExtraCheeses());
+                writer.newLine();
+
+                writer.write("Regular Toppings: " + sandwich.getRegularToppings());
+                writer.newLine();
+
+                writer.write("Sauces: " + sandwich.getSauces());
+                writer.newLine();
+
+                writer.write("Sides: " + sandwich.getSides());
+                writer.newLine();
+
+                writer.write(String.format("Price: $%.2f", sandwich.getPrice()));
+                writer.newLine();
+                writer.newLine();
+            }
             // Write all drinks in the order
             for (Drink drink : order.getDrinks()) {
                 writer.write("Drink: " + drink.getSize() + " " + drink.getFlavor());
