@@ -141,5 +141,19 @@ public class Sandwich {
         return getBasePrice() + getMeatPrice() + getCheesePrice();
     }
 
+    // Display the sandwich details and final price
+    public void displayDetails() {
+        System.out.println("Sandwich Size: " + size + " inches");
+        System.out.println("Bread: " + breadType);
+        System.out.println("Toasted: " + (toasted ? "Yes" : "No"));
+        System.out.println("Meats: " + meats);
+        System.out.println("Extra Meats: " + extraMeats);
+        System.out.println("Cheeses: " + cheeses);
+        System.out.println("Extra Cheeses: " + extraCheeses);
+        System.out.println("Regular Toppings: " + regularToppings);
+        System.out.println("Sauces: " + sauces);
+        System.out.printf("Price: $%.2f%n", getPrice());
+    }
+
 
 }
