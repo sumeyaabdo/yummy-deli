@@ -35,5 +35,11 @@ public class Drink {
         }
     }
 
+    // Display the selected drink and its price
+    public void displayDetails() {
+        System.out.println("Drink Size: " + size);
+        System.out.println("Flavor: " + flavor);
+        System.out.printf("Price: $%.2f%n", getPrice());
+    }
 
 }
