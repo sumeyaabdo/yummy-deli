@@ -18,5 +18,29 @@ public class ReceiptWriter {
         String fileName = now.format(formatter) + ".txt";
 
         String filePath = "src/main/resources/receipts/" + fileName;
+
+        // Create the receipt file and write the order information
+        try {
+            BufferedWriter writer = new BufferedWriter(new FileWriter(filePath));
+
+            writer.write("===== YUMMY DELI RECEIPT =====");
+            writer.newLine();
+
+            writer.write("Date: " + now);
+            writer.newLine();
+
+            writer.write("------------------------------");
+            writer.newLine();
+
+            writer.write(String.format("Total: $%.2f", order.getTotal()));
+            writer.newLine();
+
+            writer.close();
+
+            System.out.println("Receipt saved successfully!");
+
+        } catch (IOException e) {
+            System.out.println("Error saving receipt.");
+        }
     }
 }
