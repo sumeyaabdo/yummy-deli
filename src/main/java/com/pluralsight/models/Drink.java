@@ -20,4 +20,20 @@ public class Drink {
     public String getFlavor() {
         return flavor;
     }
+
+    // Calculate the drink price based on the selected size
+    public double getPrice() {
+        switch (size) {
+            case "Small":
+                return 2.00;
+            case "Medium":
+                return 2.50;
+            case "Large":
+                return 3.00;
+            default:
+                return 0.0;
+        }
+    }
+
+
 }
