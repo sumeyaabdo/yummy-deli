@@ -1,4 +1,5 @@
 package com.pluralsight.ui;
+
 import com.pluralsight.models.Order;
 import com.pluralsight.models.Sandwich;
 
@@ -97,6 +98,7 @@ public class UserInterface {
             }
         }
     }
+
     // Allow the customer to customize a sandwich
     public void addSandwich(Order order) {
         System.out.println();
@@ -210,18 +212,23 @@ public class UserInterface {
                     break;
                 case "2":
                     sandwich.addMeat("Ham");
+                    askExtraMeat(sandwich, "Ham");
                     break;
                 case "3":
                     sandwich.addMeat("Salami");
+                    askExtraMeat(sandwich, "Salami");
                     break;
                 case "4":
                     sandwich.addMeat("Roast Beef");
+                    askExtraMeat(sandwich, "Roast Beef");
                     break;
                 case "5":
                     sandwich.addMeat("Chicken");
+                    askExtraMeat(sandwich, "Chicken");
                     break;
                 case "6":
                     sandwich.addMeat("Bacon");
+                    askExtraMeat(sandwich, "Bacon");
                     break;
                 case "0":
                     selectingMeat = false;
@@ -394,6 +401,14 @@ public class UserInterface {
                     System.out.println("Invalid option. Please try again.");
             }
         }
+
+        // Add the completed sandwich to the current order
+        order.addSandwich(sandwich);
+
+        // Display the customized sandwich details
+        System.out.println("\n===== YOUR SANDWICH =====");
+        sandwich.displayDetails();
+        System.out.println("Sandwich added successfully!");
     }
 
     // Ask if the customer wants an extra portion of meat
