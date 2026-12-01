@@ -19,4 +19,10 @@ public class Chips {
     public double getPrice() {
         return 1.50;
     }
+
+    // Display the selected chips and price
+    public void displayDetails() {
+        System.out.println("Chips: " + type);
+        System.out.printf("Price: $%.2f%n", getPrice());
+    }
 }
