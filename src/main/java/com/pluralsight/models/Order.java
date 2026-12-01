@@ -8,7 +8,6 @@ public class Order {
     private ArrayList<Sandwich> sandwiches;
     private ArrayList<Drink> drinks;
     private ArrayList<Chips> chips;
-    // Store all items in the order they were added
     private ArrayList<OrderItem> items;
 
 
@@ -21,7 +20,6 @@ public class Order {
     }
 
     // Add a sandwich to the customer's order
-    // Add a sandwich to the order
     public void addSandwich(Sandwich sandwich) {
         sandwiches.add(sandwich);
         items.add(sandwich);
