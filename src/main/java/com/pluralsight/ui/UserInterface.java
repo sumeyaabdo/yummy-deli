@@ -1,7 +1,7 @@
 package com.pluralsight.ui;
-
 import com.pluralsight.models.Order;
 import com.pluralsight.models.Sandwich;
+import com.pluralsight.models.Drink;
 
 import java.util.Scanner;
 
@@ -76,7 +76,7 @@ public class UserInterface {
                     break;
 
                 case "2":
-                    System.out.println("Adding drink...");
+                    addDrink(order);
                     break;
 
                 case "3":
@@ -443,5 +443,14 @@ public class UserInterface {
                 System.out.println("Invalid option. Please enter Y or N.");
             }
         }
+    }
+
+    // Allow the customer to select a drink
+    public void addDrink(Order order) {
+        System.out.println("\n===== DRINK OPTIONS =====");
+        System.out.println("1) Small - $2.00");
+        System.out.println("2) Medium - $2.50");
+        System.out.println("3) Large - $3.00");
+        System.out.print("Select your drink size: ");
     }
 }
