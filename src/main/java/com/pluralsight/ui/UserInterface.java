@@ -534,5 +534,32 @@ public class UserInterface {
         System.out.println("4) Pringles");
         System.out.println("5) Sun Chips");
         System.out.print("Select your chips: ");
+        // Read and validate the customer's chip selection
+        String chipChoice = scanner.nextLine();
+        String type;
+
+        switch (chipChoice) {
+            case "1":
+                type = "Doritos";
+                break;
+            case "2":
+                type = "Lay's";
+                break;
+            case "3":
+                type = "Cheetos";
+                break;
+            case "4":
+                type = "Pringles";
+                break;
+            case "5":
+                type = "Sun Chips";
+                break;
+            default:
+                System.out.println("Invalid chip selection. Please try again.");
+                return;
+        }
+
+// Display the selected chips
+        System.out.println("Selected chips: " + type);
     }
 }
