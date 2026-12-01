@@ -206,6 +206,7 @@ public class UserInterface {
             switch (meatChoice) {
                 case "1":
                     sandwich.addMeat("Steak");
+                    askExtraMeat(sandwich, "Steak");
                     break;
                 case "2":
                     sandwich.addMeat("Ham");
@@ -227,6 +228,23 @@ public class UserInterface {
                     break;
                 default:
                     System.out.println("Invalid option. Please try again.");
+            }
+        }
+    }
+
+    // Ask if the customer wants an extra portion of meat
+    public void askExtraMeat(Sandwich sandwich, String meat) {
+        while (true) {
+            System.out.print("Would you like extra " + meat + "? (Y/N): ");
+            String choice = scanner.nextLine();
+
+            if (choice.equalsIgnoreCase("Y")) {
+                sandwich.addExtraMeat(meat);
+                break;
+            } else if (choice.equalsIgnoreCase("N")) {
+                break;
+            } else {
+                System.out.println("Invalid option. Please enter Y or N.");
             }
         }
     }
