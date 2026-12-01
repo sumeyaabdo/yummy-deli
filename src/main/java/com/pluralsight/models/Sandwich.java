@@ -13,6 +13,7 @@ public class Sandwich {
     private ArrayList<String> cheeses;
     private ArrayList<String> regularToppings;
     private ArrayList<String> sauces;
+    private ArrayList<String> sides;
 
     // Store extra meat and cheese selections
     private ArrayList<String> extraMeats;
@@ -29,6 +30,7 @@ public class Sandwich {
         this.cheeses = new ArrayList<>();
         this.regularToppings = new ArrayList<>();
         this.sauces = new ArrayList<>();
+        this.sides = new ArrayList<>();
 
         // Initialize extra topping lists
         this.extraMeats = new ArrayList<>();
@@ -83,6 +85,11 @@ public class Sandwich {
     // Add sauce to the sandwich
     public void addSauce(String sauce) {
         sauces.add(sauce);
+    }
+
+    // Add a free side to the sandwich
+    public void addSide(String side) {
+        sides.add(side);
     }
 
     // Add an extra portion of meat
@@ -152,6 +159,7 @@ public class Sandwich {
         System.out.println("Extra Cheeses: " + extraCheeses);
         System.out.println("Regular Toppings: " + regularToppings);
         System.out.println("Sauces: " + sauces);
+        System.out.println("Sides: " + sides);
         System.out.printf("Price: $%.2f%n", getPrice());
     }
 
