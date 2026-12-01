@@ -123,4 +123,18 @@ public class Sandwich {
         }
     }
 
+    // Calculate the total price of regular and extra cheese
+    public double getCheesePrice() {
+        switch (size) {
+            case 4:
+                return cheeses.size() * 0.75 + extraCheeses.size() * 0.30;
+            case 8:
+                return cheeses.size() * 1.50 + extraCheeses.size() * 0.60;
+            case 12:
+                return cheeses.size() * 2.25 + extraCheeses.size() * 0.90;
+            default:
+                return 0.0;
+        }
+    }
+
 }
