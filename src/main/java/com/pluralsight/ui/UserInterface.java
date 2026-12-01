@@ -597,10 +597,14 @@ public class UserInterface {
         // Determine whether the order is finished
         switch (choice) {
             case "1":
-                // Save the receipt when the customer confirms the order
-                ReceiptWriter.saveReceipt(order);
-                System.out.println("Order confirmed!");
-                return true;
+                // Confirm the order only if the receipt is saved
+                if (ReceiptWriter.saveReceipt(order)) {
+                    System.out.println("Order confirmed!");
+                    return true;
+                }
+
+                System.out.println("Please try checking out again.");
+                return false;
             case "0":
                 System.out.println("Order canceled.");
                 return true;

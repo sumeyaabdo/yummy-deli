@@ -14,7 +14,7 @@ import com.pluralsight.models.OrderItem;
 
 public class ReceiptWriter {
     // Generate a receipt filename using the current date and time
-    public static void saveReceipt(Order order) {
+    public static boolean saveReceipt(Order order) {
         LocalDateTime now = LocalDateTime.now();
 
         DateTimeFormatter formatter =
@@ -115,9 +115,11 @@ public class ReceiptWriter {
             writer.close();
 
             System.out.println("Receipt saved successfully!");
+            return true;
 
         } catch (IOException e) {
             System.out.println("Error saving receipt.");
+            return false;
         }
     }
 }
