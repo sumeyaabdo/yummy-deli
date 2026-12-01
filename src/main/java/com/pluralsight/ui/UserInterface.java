@@ -474,5 +474,41 @@ public class UserInterface {
 
 // Display the selected drink size
         System.out.println("Selected size: " + size);
+
+        // Display available drink flavors
+        System.out.println("\n===== DRINK FLAVORS =====");
+        System.out.println("1) Coke");
+        System.out.println("2) Sprite");
+        System.out.println("3) Fanta");
+        System.out.println("4) Dr Pepper");
+        System.out.println("5) Water");
+        System.out.print("Select your drink flavor: ");
+
+        String flavorChoice = scanner.nextLine();
+        String flavor;
+
+// Validate the selected flavor
+        switch (flavorChoice) {
+            case "1":
+                flavor = "Coke";
+                break;
+            case "2":
+                flavor = "Sprite";
+                break;
+            case "3":
+                flavor = "Fanta";
+                break;
+            case "4":
+                flavor = "Dr Pepper";
+                break;
+            case "5":
+                flavor = "Water";
+                break;
+            default:
+                System.out.println("Invalid flavor selection. Please try again.");
+                return;
+        }
+
+        System.out.println("Selected flavor: " + flavor);
     }
 }
