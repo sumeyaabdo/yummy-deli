@@ -561,5 +561,16 @@ public class UserInterface {
 
 // Display the selected chips
         System.out.println("Selected chips: " + type);
+
+        // Create a Chips object using the selected type
+        Chips chips = new Chips(type);
+
+// Add chips to the customer's order
+        order.addChips(chips);
+
+// Display the chips details
+        System.out.println("\n===== YOUR CHIPS =====");
+        chips.displayDetails();
+        System.out.println("Chips added successfully!");
     }
 }
