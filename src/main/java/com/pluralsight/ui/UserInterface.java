@@ -137,5 +137,36 @@ public class UserInterface {
 
 // Display the selected bread
         System.out.println("Selected bread: " + breadType);
+
+        // Display available sandwich sizes
+        System.out.println("1) 4 inches - $5.50");
+        System.out.println("2) 8 inches - $7.00");
+        System.out.println("3) 12 inches - $8.50");
+        System.out.print("Select your sandwich size: ");
+
+// Read and validate the selected size
+        String sizeChoice = scanner.nextLine();
+        int size;
+
+        switch (sizeChoice) {
+            case "1":
+                size = 4;
+                break;
+
+            case "2":
+                size = 8;
+                break;
+
+            case "3":
+                size = 12;
+                break;
+
+            default:
+                System.out.println("Invalid size selection. Please try again.");
+                return;
+        }
+
+// Display the selected sandwich size
+        System.out.println("Selected size: " + size + " inches");
     }
 }
