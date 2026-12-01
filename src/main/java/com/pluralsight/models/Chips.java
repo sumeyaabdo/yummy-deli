@@ -9,4 +9,14 @@ public class Chips {
     public Chips(String type) {
         this.type = type;
     }
+
+    // Get the selected chip type
+    public String getType() {
+        return type;
+    }
+
+    // Return the fixed price for chips
+    public double getPrice() {
+        return 1.50;
+    }
 }
