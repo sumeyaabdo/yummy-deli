@@ -29,7 +29,8 @@ public class UserInterface {
 
             switch (choice) {
                 case "1":
-                    System.out.println("Starting a new order...");
+                    // Open the order menu when the customer starts a new order
+                    displayOrderMenu();
                     break;
 
                 case "0":
