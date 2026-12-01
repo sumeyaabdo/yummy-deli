@@ -1,7 +1,7 @@
 package com.pluralsight.models;
 import java.util.ArrayList;
 
-public class Sandwich {
+public class Sandwich implements OrderItem {
 
     // Basic sandwich information
     private String breadType;

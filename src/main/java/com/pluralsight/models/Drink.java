@@ -1,6 +1,6 @@
 package com.pluralsight.models;
 
-public class Drink {
+public class Drink implements OrderItem {
 
     // Store the customer's drink selection
     private String size;

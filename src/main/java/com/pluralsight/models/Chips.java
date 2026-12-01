@@ -1,6 +1,6 @@
 package com.pluralsight.models;
 
-public class Chips {
+public class Chips implements OrderItem {
 
     // Store the customer's chip selection
     private String type;
