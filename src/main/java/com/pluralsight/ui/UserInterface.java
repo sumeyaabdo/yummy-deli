@@ -85,8 +85,7 @@ public class UserInterface {
                     break;
 
                 case "4":
-                    System.out.println("Checking out...");
-                    ordering = false;
+                    checkout(order);
                     break;
 
                 case "0":
@@ -572,5 +571,11 @@ public class UserInterface {
         System.out.println("\n===== YOUR CHIPS =====");
         chips.displayDetails();
         System.out.println("Chips added successfully!");
+    }
+
+    // Display the customer's order summary
+    public void checkout(Order order) {
+        System.out.println("\n===== CHECKOUT =====");
+        order.displayDetails();
     }
 }
