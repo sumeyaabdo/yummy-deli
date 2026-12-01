@@ -37,7 +37,11 @@ public class ReceiptWriter {
             writer.write("===== YUMMY DELI RECEIPT =====");
             writer.newLine();
 
-            writer.write("Date: " + now);
+            // Format the date and time for the customer receipt
+            DateTimeFormatter receiptFormatter =
+                    DateTimeFormatter.ofPattern("MM/dd/yyyy hh:mm a");
+
+            writer.write("Date: " + now.format(receiptFormatter));
             writer.newLine();
 
             writer.write("------------------------------");
