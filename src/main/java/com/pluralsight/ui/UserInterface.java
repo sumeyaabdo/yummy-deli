@@ -510,5 +510,16 @@ public class UserInterface {
         }
 
         System.out.println("Selected flavor: " + flavor);
+
+        // Create a drink using the selected size and flavor
+        Drink drink = new Drink(size, flavor);
+
+// Add the drink to the customer's order
+        order.addDrink(drink);
+
+// Display the drink details
+        System.out.println("\n===== YOUR DRINK =====");
+        drink.displayDetails();
+        System.out.println("Drink added successfully!");
     }
 }
