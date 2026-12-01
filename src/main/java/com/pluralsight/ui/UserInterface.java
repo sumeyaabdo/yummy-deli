@@ -85,7 +85,9 @@ public class UserInterface {
                     break;
 
                 case "4":
-                    checkout(order);
+                    if (checkout(order)) {
+                        ordering = false;
+                    }
                     break;
 
                 case "0":
@@ -574,13 +576,13 @@ public class UserInterface {
     }
 
     // Display the customer's order summary
-    public void checkout(Order order) {
+    public boolean checkout(Order order) {
         // Prevent checkout if the order is empty
         if (order.getSandwiches().isEmpty() &&
                 order.getDrinks().isEmpty() &&
                 order.getChips().isEmpty()) {
             System.out.println("Your order is empty. Please add an item first.");
-            return;
+            return false;
         }
         System.out.println("\n===== CHECKOUT =====");
         order.displayDetails();
@@ -591,15 +593,17 @@ public class UserInterface {
 
         String choice = scanner.nextLine();
 
+        // Determine whether the order is finished
         switch (choice) {
             case "1":
                 System.out.println("Order confirmed!");
-                break;
+                return true;
             case "0":
                 System.out.println("Order canceled.");
-                break;
+                return true;
             default:
                 System.out.println("Invalid option. Please try again.");
+                return false;
         }
     }
 }
