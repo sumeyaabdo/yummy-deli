@@ -185,5 +185,49 @@ public class UserInterface {
 
 // Create a sandwich using the customer's selections
         Sandwich sandwich = new Sandwich(breadType, size, toasted);
+
+        // Allow customers to select multiple meats
+        boolean selectingMeat = true;
+
+        while (selectingMeat) {
+            System.out.println("\n===== MEAT OPTIONS =====");
+            System.out.println("1) Steak");
+            System.out.println("2) Ham");
+            System.out.println("3) Salami");
+            System.out.println("4) Roast Beef");
+            System.out.println("5) Chicken");
+            System.out.println("6) Bacon");
+            System.out.println("0) Done selecting meat");
+            System.out.print("Select your meat: ");
+
+            String meatChoice = scanner.nextLine();
+
+            // Add the selected meat to the sandwich
+            switch (meatChoice) {
+                case "1":
+                    sandwich.addMeat("Steak");
+                    break;
+                case "2":
+                    sandwich.addMeat("Ham");
+                    break;
+                case "3":
+                    sandwich.addMeat("Salami");
+                    break;
+                case "4":
+                    sandwich.addMeat("Roast Beef");
+                    break;
+                case "5":
+                    sandwich.addMeat("Chicken");
+                    break;
+                case "6":
+                    sandwich.addMeat("Bacon");
+                    break;
+                case "0":
+                    selectingMeat = false;
+                    break;
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 }
