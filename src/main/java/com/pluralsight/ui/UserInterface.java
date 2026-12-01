@@ -12,13 +12,34 @@ public class UserInterface {
         this.scanner = new Scanner(System.in);
     }
 
-    // Display the main menu for customers
+    // Display the home menu until the customer chooses to exit
     public void display() {
-        System.out.println("==========================");
-        System.out.println("   Welcome to Yummy Deli!");
-        System.out.println("==========================");
-        System.out.println("1) New Order");
-        System.out.println("0) Exit");
-        System.out.print("Please select an option: ");
+        boolean running = true;
+
+        while (running) {
+            System.out.println("==========================");
+            System.out.println("   Welcome to Yummy Deli!");
+            System.out.println("==========================");
+            System.out.println("1) New Order");
+            System.out.println("0) Exit");
+            System.out.print("Please select an option: ");
+
+            // Read the customer's menu selection
+            String choice = scanner.nextLine();
+
+            switch (choice) {
+                case "1":
+                    System.out.println("Starting a new order...");
+                    break;
+
+                case "0":
+                    System.out.println("Thank you for visiting Yummy Deli!");
+                    running = false;
+                    break;
+
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 }
