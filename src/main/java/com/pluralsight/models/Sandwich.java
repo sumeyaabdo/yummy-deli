@@ -14,16 +14,25 @@ public class Sandwich {
     private ArrayList<String> regularToppings;
     private ArrayList<String> sauces;
 
+    // Store extra meat and cheese selections
+    private ArrayList<String> extraMeats;
+    private ArrayList<String> extraCheeses;
+
     // Constructor to create a sandwich
     public Sandwich(String breadType, int size, boolean toasted) {
         this.breadType = breadType;
         this.size = size;
         this.toasted = toasted;
+
         // Initialize empty topping lists for each sandwich
         this.meats = new ArrayList<>();
         this.cheeses = new ArrayList<>();
         this.regularToppings = new ArrayList<>();
         this.sauces = new ArrayList<>();
+
+        // Initialize extra topping lists
+        this.extraMeats = new ArrayList<>();
+        this.extraCheeses = new ArrayList<>();
 
     }
     // Get the selected bread type
@@ -74,6 +83,16 @@ public class Sandwich {
     // Add sauce to the sandwich
     public void addSauce(String sauce) {
         sauces.add(sauce);
+    }
+
+    // Add an extra portion of meat
+    public void addExtraMeat(String meat) {
+        extraMeats.add(meat);
+    }
+
+    // Add an extra portion of cheese
+    public void addExtraCheese(String cheese) {
+        extraCheeses.add(cheese);
     }
 
 }
