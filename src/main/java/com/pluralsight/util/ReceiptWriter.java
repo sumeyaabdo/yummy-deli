@@ -10,6 +10,7 @@ import com.pluralsight.models.Drink;
 import com.pluralsight.models.Chips;
 import com.pluralsight.models.Sandwich;
 import java.io.File;
+import com.pluralsight.models.OrderItem;
 
 public class ReceiptWriter {
     // Generate a receipt filename using the current date and time
@@ -48,57 +49,65 @@ public class ReceiptWriter {
             writer.newLine();
 
             // Write all sandwiches and their ingredients
-            for (Sandwich sandwich : order.getSandwiches()) {
-                writer.write("Sandwich: " + sandwich.getSize() + " inches");
-                writer.newLine();
+            // Write items in the order the customer added them
+            for (OrderItem item : order.getItems()) {
+                if (item instanceof Sandwich) {
+                    Sandwich sandwich = (Sandwich) item;
 
-                writer.write("Bread: " + sandwich.getBreadType());
-                writer.newLine();
+                    writer.write("Sandwich: " + sandwich.getSize() + " inches");
+                    writer.newLine();
 
-                writer.write("Toasted: " + (sandwich.isToasted() ? "Yes" : "No"));
-                writer.newLine();
+                    writer.write("Bread: " + sandwich.getBreadType());
+                    writer.newLine();
 
-                writer.write("Meats: " + sandwich.getMeats());
-                writer.newLine();
+                    writer.write("Toasted: " + (sandwich.isToasted() ? "Yes" : "No"));
+                    writer.newLine();
 
-                writer.write("Extra Meats: " + sandwich.getExtraMeats());
-                writer.newLine();
+                    writer.write("Meats: " + sandwich.getMeats());
+                    writer.newLine();
 
-                writer.write("Cheeses: " + sandwich.getCheeses());
-                writer.newLine();
+                    writer.write("Extra Meats: " + sandwich.getExtraMeats());
+                    writer.newLine();
 
-                writer.write("Extra Cheeses: " + sandwich.getExtraCheeses());
-                writer.newLine();
+                    writer.write("Cheeses: " + sandwich.getCheeses());
+                    writer.newLine();
 
-                writer.write("Regular Toppings: " + sandwich.getRegularToppings());
-                writer.newLine();
+                    writer.write("Extra Cheeses: " + sandwich.getExtraCheeses());
+                    writer.newLine();
 
-                writer.write("Sauces: " + sandwich.getSauces());
-                writer.newLine();
+                    writer.write("Regular Toppings: " + sandwich.getRegularToppings());
+                    writer.newLine();
 
-                writer.write("Sides: " + sandwich.getSides());
-                writer.newLine();
+                    writer.write("Sauces: " + sandwich.getSauces());
+                    writer.newLine();
 
-                writer.write(String.format("Price: $%.2f", sandwich.getPrice()));
-                writer.newLine();
-                writer.newLine();
-            }
-            // Write all drinks in the order
-            for (Drink drink : order.getDrinks()) {
-                writer.write("Drink: " + drink.getSize() + " " + drink.getFlavor());
-                writer.newLine();
-                writer.write(String.format("Price: $%.2f", drink.getPrice()));
-                writer.newLine();
-                writer.newLine();
-            }
+                    writer.write("Sides: " + sandwich.getSides());
+                    writer.newLine();
 
-// Write all chips in the order
-            for (Chips chips : order.getChips()) {
-                writer.write("Chips: " + chips.getType());
-                writer.newLine();
-                writer.write(String.format("Price: $%.2f", chips.getPrice()));
-                writer.newLine();
-                writer.newLine();
+                    writer.write(String.format("Price: $%.2f", sandwich.getPrice()));
+                    writer.newLine();
+                    writer.newLine();
+                }
+                // Write drink details
+                else if (item instanceof Drink) {
+                    Drink drink = (Drink) item;
+
+                    writer.write("Drink: " + drink.getSize() + " " + drink.getFlavor());
+                    writer.newLine();
+                    writer.write(String.format("Price: $%.2f", drink.getPrice()));
+                    writer.newLine();
+                    writer.newLine();
+                }
+
+                // Write chips details
+                else if (item instanceof Chips) {
+                    Chips chips = (Chips) item;
+                    writer.write("Chips: " + chips.getType());
+                    writer.newLine();
+                    writer.write(String.format("Price: $%.2f", chips.getPrice()));
+                    writer.newLine();
+                    writer.newLine();
+                }
             }
             writer.write(String.format("Total: $%.2f", order.getTotal()));
             writer.newLine();
