@@ -269,6 +269,61 @@ public class UserInterface {
                     System.out.println("Invalid option. Please try again.");
             }
         }
+
+        // Allow customers to select regular toppings
+        boolean selectingToppings = true;
+
+        while (selectingToppings) {
+            System.out.println("\n===== REGULAR TOPPINGS (FREE) =====");
+            System.out.println("1) Lettuce");
+            System.out.println("2) Peppers");
+            System.out.println("3) Onions");
+            System.out.println("4) Tomatoes");
+            System.out.println("5) Jalapeños");
+            System.out.println("6) Cucumbers");
+            System.out.println("7) Pickles");
+            System.out.println("8) Guacamole");
+            System.out.println("9) Mushrooms");
+            System.out.println("0) Done selecting toppings");
+            System.out.print("Select your topping: ");
+
+            String toppingChoice = scanner.nextLine();
+
+            switch (toppingChoice) {
+                case "1":
+                    sandwich.addRegularTopping("Lettuce");
+                    break;
+                case "2":
+                    sandwich.addRegularTopping("Peppers");
+                    break;
+                case "3":
+                    sandwich.addRegularTopping("Onions");
+                    break;
+                case "4":
+                    sandwich.addRegularTopping("Tomatoes");
+                    break;
+                case "5":
+                    sandwich.addRegularTopping("Jalapeños");
+                    break;
+                case "6":
+                    sandwich.addRegularTopping("Cucumbers");
+                    break;
+                case "7":
+                    sandwich.addRegularTopping("Pickles");
+                    break;
+                case "8":
+                    sandwich.addRegularTopping("Guacamole");
+                    break;
+                case "9":
+                    sandwich.addRegularTopping("Mushrooms");
+                    break;
+                case "0":
+                    selectingToppings = false;
+                    break;
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 
     // Ask if the customer wants an extra portion of meat
