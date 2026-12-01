@@ -42,4 +42,18 @@ public class UserInterface {
             }
         }
     }
+
+    // Display the available options for a new order
+    public void displayOrderMenu() {
+        System.out.println();
+        System.out.println("==========================");
+        System.out.println("       ORDER MENU");
+        System.out.println("==========================");
+        System.out.println("1) Add Sandwich");
+        System.out.println("2) Add Drink");
+        System.out.println("3) Add Chips");
+        System.out.println("4) Checkout");
+        System.out.println("0) Cancel Order");
+        System.out.print("Please select an option: ");
+    }
 }
