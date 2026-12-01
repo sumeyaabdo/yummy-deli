@@ -324,6 +324,49 @@ public class UserInterface {
                     System.out.println("Invalid option. Please try again.");
             }
         }
+
+        // Allow customers to select their preferred sauces
+        boolean selectingSauce = true;
+
+        while (selectingSauce) {
+            System.out.println("\n===== SAUCE OPTIONS (FREE) =====");
+            System.out.println("1) Mayo");
+            System.out.println("2) Mustard");
+            System.out.println("3) Ketchup");
+            System.out.println("4) Italian");
+            System.out.println("5) Thousand Island");
+            System.out.println("6) Vinaigrette");
+            System.out.println("0) Done selecting sauces");
+            System.out.print("Select your sauce: ");
+
+            String sauceChoice = scanner.nextLine();
+
+            switch (sauceChoice) {
+                case "1":
+                    sandwich.addSauce("Mayo");
+                    break;
+                case "2":
+                    sandwich.addSauce("Mustard");
+                    break;
+                case "3":
+                    sandwich.addSauce("Ketchup");
+                    break;
+                case "4":
+                    sandwich.addSauce("Italian");
+                    break;
+                case "5":
+                    sandwich.addSauce("Thousand Island");
+                    break;
+                case "6":
+                    sandwich.addSauce("Vinaigrette");
+                    break;
+                case "0":
+                    selectingSauce = false;
+                    break;
+                default:
+                    System.out.println("Invalid option. Please try again.");
+            }
+        }
     }
 
     // Ask if the customer wants an extra portion of meat
