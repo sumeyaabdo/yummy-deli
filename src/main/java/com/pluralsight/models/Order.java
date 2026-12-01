@@ -79,4 +79,19 @@ public class Order {
         System.out.printf("Total: $%.2f%n", getTotal());
     }
 
+    // Get all sandwiches in the order
+    public ArrayList<Sandwich> getSandwiches() {
+        return sandwiches;
+    }
+
+    // Get all drinks in the order
+    public ArrayList<Drink> getDrinks() {
+        return drinks;
+    }
+
+    // Get all chips in the order
+    public ArrayList<Chips> getChips() {
+        return chips;
+    }
+
 }
