@@ -6,6 +6,8 @@ import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import com.pluralsight.models.Drink;
+import com.pluralsight.models.Chips;
 
 public class ReceiptWriter {
     // Generate a receipt filename using the current date and time
@@ -32,6 +34,23 @@ public class ReceiptWriter {
             writer.write("------------------------------");
             writer.newLine();
 
+            // Write all drinks in the order
+            for (Drink drink : order.getDrinks()) {
+                writer.write("Drink: " + drink.getSize() + " " + drink.getFlavor());
+                writer.newLine();
+                writer.write(String.format("Price: $%.2f", drink.getPrice()));
+                writer.newLine();
+                writer.newLine();
+            }
+
+// Write all chips in the order
+            for (Chips chips : order.getChips()) {
+                writer.write("Chips: " + chips.getType());
+                writer.newLine();
+                writer.write(String.format("Price: $%.2f", chips.getPrice()));
+                writer.newLine();
+                writer.newLine();
+            }
             writer.write(String.format("Total: $%.2f", order.getTotal()));
             writer.newLine();
 
