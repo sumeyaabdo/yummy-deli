@@ -575,6 +575,13 @@ public class UserInterface {
 
     // Display the customer's order summary
     public void checkout(Order order) {
+        // Prevent checkout if the order is empty
+        if (order.getSandwiches().isEmpty() &&
+                order.getDrinks().isEmpty() &&
+                order.getChips().isEmpty()) {
+            System.out.println("Your order is empty. Please add an item first.");
+            return;
+        }
         System.out.println("\n===== CHECKOUT =====");
         order.displayDetails();
     }
