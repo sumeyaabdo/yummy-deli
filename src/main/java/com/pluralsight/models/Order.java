@@ -15,4 +15,19 @@ public class Order {
         this.drinks = new ArrayList<>();
         this.chips = new ArrayList<>();
     }
+
+     // Add a sandwich to the customer's order
+    public void addSandwich(Sandwich sandwich) {
+        sandwiches.add(sandwich);
+    }
+
+     // Add a drink to the customer's order
+    public void addDrink(Drink drink) {
+        drinks.add(drink);
+    }
+
+     // Add chips to the customer's order
+    public void addChips(Chips chip) {
+        chips.add(chip);
+    }
 }
