@@ -53,4 +53,30 @@ public class Order {
         return total;
     }
 
+    // Display all items selected by the customer
+    public void displayDetails() {
+        System.out.println("===== ORDER SUMMARY =====");
+
+        // Display all sandwiches
+        for (Sandwich sandwich : sandwiches) {
+            sandwich.displayDetails();
+            System.out.println();
+        }
+
+        // Display all drinks
+        for (Drink drink : drinks) {
+            drink.displayDetails();
+            System.out.println();
+        }
+
+        // Display all chips
+        for (Chips chip : chips) {
+            chip.displayDetails();
+            System.out.println();
+        }
+
+        // Display the final order total
+        System.out.printf("Total: $%.2f%n", getTotal());
+    }
+
 }
