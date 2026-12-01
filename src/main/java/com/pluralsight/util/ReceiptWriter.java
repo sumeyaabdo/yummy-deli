@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter;
 import com.pluralsight.models.Drink;
 import com.pluralsight.models.Chips;
 import com.pluralsight.models.Sandwich;
+import java.io.File;
 
 public class ReceiptWriter {
     // Generate a receipt filename using the current date and time
@@ -21,6 +22,13 @@ public class ReceiptWriter {
         String fileName = now.format(formatter) + ".txt";
 
         String filePath = "src/main/resources/receipts/" + fileName;
+
+        // Create the receipts folder if it does not exist
+        File folder = new File("src/main/resources/receipts");
+
+        if (!folder.exists()) {
+            folder.mkdirs();
+        }
 
         // Create the receipt file and write the order information
         try {
