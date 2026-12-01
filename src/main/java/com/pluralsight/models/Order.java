@@ -30,4 +30,27 @@ public class Order {
     public void addChips(Chips chip) {
         chips.add(chip);
     }
+
+    // Calculate the total price of all items in the order
+    public double getTotal() {
+        double total = 0.0;
+
+        // Add all sandwich prices
+        for (Sandwich sandwich : sandwiches) {
+            total += sandwich.getPrice();
+        }
+
+        // Add all drink prices
+        for (Drink drink : drinks) {
+            total += drink.getPrice();
+        }
+
+        // Add all chip prices
+        for (Chips chip : chips) {
+            total += chip.getPrice();
+        }
+
+        return total;
+    }
+
 }
