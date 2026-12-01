@@ -2,6 +2,7 @@ package com.pluralsight.ui;
 import com.pluralsight.models.Order;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Drink;
+import com.pluralsight.models.Chips;
 
 import java.util.Scanner;
 
@@ -80,7 +81,7 @@ public class UserInterface {
                     break;
 
                 case "3":
-                    System.out.println("Adding chips...");
+                    addChips(order);
                     break;
 
                 case "4":
@@ -521,5 +522,17 @@ public class UserInterface {
         System.out.println("\n===== YOUR DRINK =====");
         drink.displayDetails();
         System.out.println("Drink added successfully!");
+    }
+
+    // Display available chip options
+    public void addChips(Order order) {
+        System.out.println("\n===== CHIPS OPTIONS =====");
+        System.out.println("All chips cost $1.50");
+        System.out.println("1) Doritos");
+        System.out.println("2) Lay's");
+        System.out.println("3) Cheetos");
+        System.out.println("4) Pringles");
+        System.out.println("5) Sun Chips");
+        System.out.print("Select your chips: ");
     }
 }
