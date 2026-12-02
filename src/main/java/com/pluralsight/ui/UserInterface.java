@@ -1,4 +1,5 @@
 package com.pluralsight.ui;
+
 import com.pluralsight.models.Order;
 import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Drink;
@@ -148,7 +149,7 @@ public class UserInterface {
         System.out.println("3) 12 inches - $8.50");
         System.out.print("Select your sandwich size: ");
 
-// Read and validate the selected size
+        // Read and validate the selected size
         String sizeChoice = scanner.nextLine();
         int size;
 
@@ -186,7 +187,7 @@ public class UserInterface {
             return;
         }
 
-// Create a sandwich using the customer's selections
+        // Create a sandwich using the customer's selections
         Sandwich sandwich = new Sandwich(breadType, size, toasted);
 
         // Allow customers to select multiple meats
@@ -487,7 +488,7 @@ public class UserInterface {
         String flavorChoice = scanner.nextLine();
         String flavor;
 
-// Validate the selected flavor
+        // Validate the selected flavor
         switch (flavorChoice) {
             case "1":
                 flavor = "Coke";
@@ -514,10 +515,10 @@ public class UserInterface {
         // Create a drink using the selected size and flavor
         Drink drink = new Drink(size, flavor);
 
-// Add the drink to the customer's order
+        // Add the drink to the customer's order
         order.addDrink(drink);
 
-// Display the drink details
+        // Display the drink details
         System.out.println("\n===== YOUR DRINK =====");
         drink.displayDetails();
         System.out.println("Drink added successfully!");
@@ -563,10 +564,10 @@ public class UserInterface {
         // Create a Chips object using the selected type
         Chips chips = new Chips(type);
 
-// Add chips to the customer's order
+        // Add chips to the customer's order
         order.addChips(chips);
 
-// Display the chips details
+        // Display the chips details
         System.out.println("\n===== YOUR CHIPS =====");
         chips.displayDetails();
         System.out.println("Chips added successfully!");
