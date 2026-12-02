@@ -29,3 +29,22 @@ concepts I learned during the program.
 - Confirm or cancel an order.
 - Save receipts with the current date and time.
 - Handle invalid customer input and prevent empty orders.
+
+## Technologies Used
+
+- Java 17
+- IntelliJ IDEA
+- Maven
+- Git and GitHub
+
+## How to Run the Application
+
+1. Clone or download the Yummy Deli GitHub repository.
+2. Open the project in IntelliJ IDEA.
+3. Make sure Java 17 is installed and configured.
+4. Open the Application.java file.
+5. Click the Run button.
+6. Follow the menu instructions to create an order.
+
+After confirming an order, the receipt will be saved in
+the src/main/resources/receipts folder.
