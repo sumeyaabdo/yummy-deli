@@ -1,4 +1,5 @@
 package com.pluralsight.models;
+
 import java.util.ArrayList;
 
 public class Sandwich implements OrderItem {
@@ -37,6 +38,7 @@ public class Sandwich implements OrderItem {
         this.extraCheeses = new ArrayList<>();
 
     }
+
     public String getBreadType() {
         return breadType;
     }
@@ -140,6 +142,7 @@ public class Sandwich implements OrderItem {
                 return 0.0;
         }
     }
+
     // Calculate the final sandwich price including premium toppings
     @Override
     public double getPrice() {

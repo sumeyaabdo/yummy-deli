@@ -11,17 +11,17 @@ public class Drink implements OrderItem {
         this.size = size;
         this.flavor = flavor;
     }
-    // Get the selected drink size
+
     public String getSize() {
         return size;
     }
 
-    // Get the selected drink flavor
     public String getFlavor() {
         return flavor;
     }
 
     // Calculate the drink price based on the selected size
+    @Override
     public double getPrice() {
         switch (size) {
             case "Small":
@@ -36,6 +36,7 @@ public class Drink implements OrderItem {
     }
 
     // Display the selected drink and its price
+    @Override
     public void displayDetails() {
         System.out.println("Drink Size: " + size);
         System.out.println("Flavor: " + flavor);
