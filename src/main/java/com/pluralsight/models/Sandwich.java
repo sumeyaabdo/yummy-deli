@@ -37,17 +37,14 @@ public class Sandwich implements OrderItem {
         this.extraCheeses = new ArrayList<>();
 
     }
-    // Get the selected bread type
     public String getBreadType() {
         return breadType;
     }
 
-    // Get the sandwich size
     public int getSize() {
         return size;
     }
 
-    // Check if the sandwich is toasted
     public boolean isToasted() {
         return toasted;
     }
@@ -144,11 +141,13 @@ public class Sandwich implements OrderItem {
         }
     }
     // Calculate the final sandwich price including premium toppings
+    @Override
     public double getPrice() {
         return getBasePrice() + getMeatPrice() + getCheesePrice();
     }
 
     // Display the sandwich details and final price
+    @Override
     public void displayDetails() {
         System.out.println("Sandwich Size: " + size + " inches");
         System.out.println("Bread: " + breadType);
