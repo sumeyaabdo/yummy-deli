@@ -48,3 +48,9 @@ concepts I learned during the program.
 
 After confirming an order, the receipt will be saved in
 the src/main/resources/receipts folder.
+
+## UML Class Diagram
+
+The diagram below shows the classes, interface, and relationships used in the Yummy Deli application.
+
+![Yummy Deli UML Class Diagram](screenshots/uml-class-diagram.png)
