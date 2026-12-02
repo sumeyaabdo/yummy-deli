@@ -1,19 +1,16 @@
 package com.pluralsight.util;
 
-import com.pluralsight.models.Order;
+import com.pluralsight.models.*;
+
 import java.io.BufferedWriter;
+import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import com.pluralsight.models.Drink;
-import com.pluralsight.models.Chips;
-import com.pluralsight.models.Sandwich;
-import java.io.File;
-import com.pluralsight.models.OrderItem;
 
 public class ReceiptWriter {
-    // Generate a receipt filename using the current date and time
+    // Save the customer's order details to a receipt file
     public static boolean saveReceipt(Order order) {
         LocalDateTime now = LocalDateTime.now();
 
@@ -48,7 +45,6 @@ public class ReceiptWriter {
             writer.write("------------------------------");
             writer.newLine();
 
-            // Write all sandwiches and their ingredients
             // Write items in the order the customer added them
             for (OrderItem item : order.getItems()) {
                 if (item instanceof Sandwich) {
