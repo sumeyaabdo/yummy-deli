@@ -140,7 +140,6 @@ public class UserInterface {
                 return;
         }
 
-// Display the selected bread
         System.out.println("Selected bread: " + breadType);
 
         // Display available sandwich sizes
@@ -171,7 +170,6 @@ public class UserInterface {
                 return;
         }
 
-// Display the selected sandwich size
         System.out.println("Selected size: " + size + " inches");
 
         // Ask if the customer wants the sandwich toasted
@@ -475,7 +473,6 @@ public class UserInterface {
                 return;
         }
 
-// Display the selected drink size
         System.out.println("Selected size: " + size);
 
         // Display available drink flavors
@@ -561,7 +558,6 @@ public class UserInterface {
                 return;
         }
 
-// Display the selected chips
         System.out.println("Selected chips: " + type);
 
         // Create a Chips object using the selected type
@@ -579,9 +575,7 @@ public class UserInterface {
     // Display the customer's order summary
     public boolean checkout(Order order) {
         // Prevent checkout if the order is empty
-        if (order.getSandwiches().isEmpty() &&
-                order.getDrinks().isEmpty() &&
-                order.getChips().isEmpty()) {
+        if (order.getItems().isEmpty()) {
             System.out.println("Your order is empty. Please add an item first.");
             return false;
         }
