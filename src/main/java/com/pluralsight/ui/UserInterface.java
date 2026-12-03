@@ -13,6 +13,12 @@ public class UserInterface {
     // Scanner to read customer input
     private Scanner scanner;
 
+    // Colors for the Yummy Deli menu
+    private static final String RED = "\u001B[31m";
+    private static final String YELLOW = "\u001B[33m";
+    private static final String GREEN = "\u001B[32m";
+    private static final String RESET = "\u001B[0m";
+
     // Initialize Scanner when the user interface is created
     public UserInterface() {
         this.scanner = new Scanner(System.in);
@@ -23,9 +29,9 @@ public class UserInterface {
         boolean running = true;
 
         while (running) {
-            System.out.println("==========================");
-            System.out.println("   Welcome to Yummy Deli!");
-            System.out.println("==========================");
+            System.out.println(RED + "==========================" + RESET);
+            System.out.println(YELLOW + "   Welcome to Yummy Deli!" + RESET);
+            System.out.println(RED + "==========================" + RESET);
             System.out.println("1) New Order");
             System.out.println("0) Exit");
             System.out.print("Please select an option: ");
@@ -40,12 +46,12 @@ public class UserInterface {
                     break;
 
                 case "0":
-                    System.out.println("Thank you for visiting Yummy Deli!");
+                    System.out.println(GREEN + "Thank you for visiting Yummy Deli!" + RESET);
                     running = false;
                     break;
 
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
     }
@@ -60,9 +66,10 @@ public class UserInterface {
 
         while (ordering) {
             System.out.println();
-            System.out.println("==========================");
-            System.out.println("       ORDER MENU");
-            System.out.println("==========================");
+            System.out.println();
+            System.out.println(RED + "==========================" + RESET);
+            System.out.println(YELLOW + "       ORDER MENU" + RESET);
+            System.out.println(RED + "==========================" + RESET);
             System.out.println("1) Add Sandwich");
             System.out.println("2) Add Drink");
             System.out.println("3) Add Chips");
@@ -93,12 +100,12 @@ public class UserInterface {
                     break;
 
                 case "0":
-                    System.out.println("Order canceled.");
+                    System.out.println(RED + "Order canceled." + RESET);
                     ordering = false;
                     break;
 
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
     }
@@ -106,7 +113,7 @@ public class UserInterface {
     // Allow the customer to customize a sandwich
     public void addSandwich(Order order) {
         System.out.println();
-        System.out.println("===== CUSTOMIZE YOUR SANDWICH =====");
+        System.out.println(YELLOW + "===== CUSTOMIZE YOUR SANDWICH =====" + RESET);
 
         // Display available bread options
         System.out.println("1) White");
@@ -137,13 +144,14 @@ public class UserInterface {
                 break;
 
             default:
-                System.out.println("Invalid bread selection. Please try again.");
+                System.out.println(RED + "Invalid bread selection. Please try again." + RESET);
                 return;
         }
 
-        System.out.println("Selected bread: " + breadType);
+        System.out.println(GREEN + "Selected bread: " + breadType + RESET);
 
         // Display available sandwich sizes
+        System.out.println(YELLOW + "\n===== SANDWICH SIZE =====" + RESET);
         System.out.println("1) 4 inches - $5.50");
         System.out.println("2) 8 inches - $7.00");
         System.out.println("3) 12 inches - $8.50");
@@ -167,11 +175,11 @@ public class UserInterface {
                 break;
 
             default:
-                System.out.println("Invalid size selection. Please try again.");
+                System.out.println(RED + "Invalid size selection. Please try again." + RESET);
                 return;
         }
 
-        System.out.println("Selected size: " + size + " inches");
+        System.out.println(GREEN + "Selected size: " + size + " inches" + RESET);
 
         // Ask if the customer wants the sandwich toasted
         System.out.print("Would you like your sandwich toasted? (Y/N): ");
@@ -183,7 +191,7 @@ public class UserInterface {
         } else if (toastedChoice.equalsIgnoreCase("N")) {
             toasted = false;
         } else {
-            System.out.println("Invalid selection. Please try again.");
+            System.out.println(RED + "Invalid selection. Please try again." + RESET);
             return;
         }
 
@@ -194,7 +202,7 @@ public class UserInterface {
         boolean selectingMeat = true;
 
         while (selectingMeat) {
-            System.out.println("\n===== MEAT OPTIONS =====");
+            System.out.println(YELLOW + "\n===== MEAT OPTIONS =====" + RESET);
             System.out.println("1) Steak");
             System.out.println("2) Ham");
             System.out.println("3) Salami");
@@ -236,14 +244,14 @@ public class UserInterface {
                     selectingMeat = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
         // Allow customers to select multiple cheeses
         boolean selectingCheese = true;
 
         while (selectingCheese) {
-            System.out.println("\n===== CHEESE OPTIONS =====");
+            System.out.println(YELLOW + "\n===== CHEESE OPTIONS =====" + RESET);
             System.out.println("1) American");
             System.out.println("2) Provolone");
             System.out.println("3) Cheddar");
@@ -275,7 +283,7 @@ public class UserInterface {
                     selectingCheese = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
 
@@ -283,7 +291,7 @@ public class UserInterface {
         boolean selectingToppings = true;
 
         while (selectingToppings) {
-            System.out.println("\n===== REGULAR TOPPINGS (FREE) =====");
+            System.out.println(YELLOW + "\n===== REGULAR TOPPINGS (FREE) =====" + RESET);
             System.out.println("1) Lettuce");
             System.out.println("2) Peppers");
             System.out.println("3) Onions");
@@ -330,7 +338,7 @@ public class UserInterface {
                     selectingToppings = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
 
@@ -338,7 +346,7 @@ public class UserInterface {
         boolean selectingSauce = true;
 
         while (selectingSauce) {
-            System.out.println("\n===== SAUCE OPTIONS (FREE) =====");
+            System.out.println(YELLOW + "\n===== SAUCE OPTIONS (FREE) =====" + RESET);
             System.out.println("1) Mayo");
             System.out.println("2) Mustard");
             System.out.println("3) Ketchup");
@@ -373,7 +381,7 @@ public class UserInterface {
                     selectingSauce = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
 
@@ -381,7 +389,7 @@ public class UserInterface {
         boolean selectingSides = true;
 
         while (selectingSides) {
-            System.out.println("\n===== SIDE OPTIONS (FREE) =====");
+            System.out.println(YELLOW + "\n===== SIDE OPTIONS (FREE) =====" + RESET);
             System.out.println("1) Au Jus");
             System.out.println("2) Sauce");
             System.out.println("0) Done selecting sides");
@@ -400,7 +408,7 @@ public class UserInterface {
                     selectingSides = false;
                     break;
                 default:
-                    System.out.println("Invalid option. Please try again.");
+                    System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
 
@@ -408,9 +416,9 @@ public class UserInterface {
         order.addSandwich(sandwich);
 
         // Display the customized sandwich details
-        System.out.println("\n===== YOUR SANDWICH =====");
+        System.out.println(YELLOW + "\n===== YOUR SANDWICH =====" + RESET);
         sandwich.displayDetails();
-        System.out.println("Sandwich added successfully!");
+        System.out.println(GREEN + "Sandwich added successfully!" + RESET);
     }
 
     // Ask if the customer wants an extra portion of meat
@@ -425,7 +433,7 @@ public class UserInterface {
             } else if (choice.equalsIgnoreCase("N")) {
                 break;
             } else {
-                System.out.println("Invalid option. Please enter Y or N.");
+                System.out.println(RED + "Invalid option. Please enter Y or N." + RESET);
             }
         }
     }
@@ -442,14 +450,14 @@ public class UserInterface {
             } else if (choice.equalsIgnoreCase("N")) {
                 break;
             } else {
-                System.out.println("Invalid option. Please enter Y or N.");
+                System.out.println(RED + "Invalid option. Please enter Y or N." + RESET);
             }
         }
     }
 
     // Allow the customer to select a drink
     public void addDrink(Order order) {
-        System.out.println("\n===== DRINK OPTIONS =====");
+        System.out.println(YELLOW + "\n===== DRINK OPTIONS =====" + RESET);
         System.out.println("1) Small - $2.00");
         System.out.println("2) Medium - $2.50");
         System.out.println("3) Large - $3.00");
@@ -470,14 +478,14 @@ public class UserInterface {
                 size = "Large";
                 break;
             default:
-                System.out.println("Invalid size selection. Please try again.");
+                System.out.println(RED + "Invalid size selection. Please try again." + RESET);
                 return;
         }
 
-        System.out.println("Selected size: " + size);
+        System.out.println(GREEN + "Selected size: " + size + RESET);
 
         // Display available drink flavors
-        System.out.println("\n===== DRINK FLAVORS =====");
+        System.out.println(YELLOW + "\n===== DRINK FLAVORS =====" + RESET);
         System.out.println("1) Coke");
         System.out.println("2) Sprite");
         System.out.println("3) Fanta");
@@ -506,11 +514,11 @@ public class UserInterface {
                 flavor = "Water";
                 break;
             default:
-                System.out.println("Invalid flavor selection. Please try again.");
+                System.out.println(RED + "Invalid flavor selection. Please try again." + RESET);
                 return;
         }
 
-        System.out.println("Selected flavor: " + flavor);
+        System.out.println(GREEN + "Selected flavor: " + flavor + RESET);
 
         // Create a drink using the selected size and flavor
         Drink drink = new Drink(size, flavor);
@@ -519,14 +527,14 @@ public class UserInterface {
         order.addDrink(drink);
 
         // Display the drink details
-        System.out.println("\n===== YOUR DRINK =====");
+        System.out.println(YELLOW + "\n===== YOUR DRINK =====" + RESET);
         drink.displayDetails();
-        System.out.println("Drink added successfully!");
+        System.out.println(GREEN + "Drink added successfully!" + RESET);
     }
 
     // Display available chip options
     public void addChips(Order order) {
-        System.out.println("\n===== CHIPS OPTIONS =====");
+        System.out.println(YELLOW + "\n===== CHIPS OPTIONS =====" + RESET);
         System.out.println("All chips cost $1.50");
         System.out.println("1) Doritos");
         System.out.println("2) Lay's");
@@ -555,11 +563,11 @@ public class UserInterface {
                 type = "Sun Chips";
                 break;
             default:
-                System.out.println("Invalid chip selection. Please try again.");
+                System.out.println(RED + "Invalid chip selection. Please try again." + RESET);
                 return;
         }
 
-        System.out.println("Selected chips: " + type);
+        System.out.println(GREEN + "Selected chips: " + type + RESET);
 
         // Create a Chips object using the selected type
         Chips chips = new Chips(type);
@@ -568,19 +576,19 @@ public class UserInterface {
         order.addChips(chips);
 
         // Display the chips details
-        System.out.println("\n===== YOUR CHIPS =====");
+        System.out.println(YELLOW + "\n===== YOUR CHIPS =====" + RESET);
         chips.displayDetails();
-        System.out.println("Chips added successfully!");
+        System.out.println(GREEN + "Chips added successfully!" + RESET);
     }
 
     // Display the customer's order summary
     public boolean checkout(Order order) {
         // Prevent checkout if the order is empty
         if (order.getItems().isEmpty()) {
-            System.out.println("Your order is empty. Please add an item first.");
+            System.out.println(RED + "Your order is empty. Please add an item first." + RESET);
             return false;
         }
-        System.out.println("\n===== CHECKOUT =====");
+        System.out.println(YELLOW + "\n===== CHECKOUT =====" + RESET);
         order.displayDetails();
         // Ask the customer to confirm or cancel the order
         System.out.println("\n1) Confirm Order");
@@ -594,17 +602,17 @@ public class UserInterface {
             case "1":
                 // Confirm the order only if the receipt is saved
                 if (ReceiptWriter.saveReceipt(order)) {
-                    System.out.println("Order confirmed!");
+                    System.out.println(GREEN + "Order confirmed!" + RESET);
                     return true;
                 }
 
-                System.out.println("Please try checking out again.");
+                System.out.println(RED + "Please try checking out again." + RESET);
                 return false;
             case "0":
-                System.out.println("Order canceled.");
+                System.out.println(RED + "Order canceled." + RESET);
                 return true;
             default:
-                System.out.println("Invalid option. Please try again.");
+                System.out.println(RED + "Invalid option. Please try again." + RESET);
                 return false;
         }
     }
