@@ -150,6 +150,42 @@ public class UserInterface {
 
 // Display the signature sandwich details
         sandwich.displayDetails();
+
+        // Allow customers to customize their signature sandwich
+        boolean customizing = true;
+
+        while (customizing) {
+            System.out.println(YELLOW + "\n===== CUSTOMIZE SANDWICH =====" + RESET);
+            System.out.println("1) Add Toppings");
+            System.out.println("2) Remove Toppings");
+            System.out.println("3) View Sandwich");
+            System.out.println("0) Finish Customization");
+            System.out.print("Select an option: ");
+
+            String customizeChoice = scanner.nextLine();
+
+            // Handle the customer's customization choice
+            switch (customizeChoice) {
+                case "1":
+                    addSignatureToppings(sandwich);
+                    break;
+
+                case "2":
+                    removeSignatureToppings(sandwich);
+                    break;
+
+                case "3":
+                    sandwich.displayDetails();
+                    break;
+
+                case "0":
+                    customizing = false;
+                    break;
+
+                default:
+                    System.out.println(RED + "Invalid option." + RESET);
+            }
+        }
     }
 
     // Allow the customer to customize a sandwich
@@ -239,6 +275,21 @@ public class UserInterface {
 
         // Create a sandwich using the customer's selections
         Sandwich sandwich = new Sandwich(breadType, size, toasted);
+
+// Allow the customer to select toppings
+        addSignatureToppings(sandwich);
+
+// Add the completed sandwich to the current order
+        order.addSandwich(sandwich);
+
+// Display the customized sandwich details
+        System.out.println(YELLOW + "\n===== YOUR SANDWICH =====" + RESET);
+        sandwich.displayDetails();
+        System.out.println(GREEN + "Sandwich added successfully!" + RESET);
+    }
+
+    // Reuse topping selections for custom and signature sandwiches
+    public void addSignatureToppings(Sandwich sandwich) {
 
         // Allow customers to select multiple meats
         boolean selectingMeat = true;
@@ -454,15 +505,64 @@ public class UserInterface {
             }
         }
 
-        // Add the completed sandwich to the current order
-        order.addSandwich(sandwich);
-
-        // Display the customized sandwich details
-        System.out.println(YELLOW + "\n===== YOUR SANDWICH =====" + RESET);
-        sandwich.displayDetails();
-        System.out.println(GREEN + "Sandwich added successfully!" + RESET);
     }
 
+    // Allow customers to remove existing toppings
+    public void removeSignatureToppings(Sandwich sandwich) {
+
+        // Show the current sandwich ingredients
+        sandwich.displayDetails();
+
+        System.out.println(YELLOW + "\n===== REMOVE TOPPINGS =====" + RESET);
+        System.out.println("1) Remove Meat");
+        System.out.println("2) Remove Cheese");
+        System.out.println("3) Remove Regular Topping");
+        System.out.println("4) Remove Sauce");
+        System.out.println("5) Remove Side");
+        System.out.println("0) Back");
+        System.out.print("Select an option: ");
+
+        String choice = scanner.nextLine();
+
+        // Remove the ingredient selected by the customer
+        switch (choice) {
+            case "1":
+                System.out.print("Enter meat to remove: ");
+                sandwich.removeMeat(scanner.nextLine());
+                break;
+
+            case "2":
+                System.out.print("Enter cheese to remove: ");
+                sandwich.removeCheese(scanner.nextLine());
+                break;
+
+            case "3":
+                System.out.print("Enter topping to remove: ");
+                sandwich.removeRegularTopping(scanner.nextLine());
+                break;
+
+            case "4":
+                System.out.print("Enter sauce to remove: ");
+                sandwich.removeSauce(scanner.nextLine());
+                break;
+
+            case "5":
+                System.out.print("Enter side to remove: ");
+                sandwich.removeSide(scanner.nextLine());
+                break;
+
+            case "0":
+                return;
+
+            default:
+                System.out.println(RED + "Invalid option." + RESET);
+                return;
+        }
+
+// Display the updated sandwich
+        System.out.println(YELLOW + "\n===== UPDATED SANDWICH =====" + RESET);
+        sandwich.displayDetails();
+    }
     // Ask if the customer wants an extra portion of meat
     public void askExtraMeat(Sandwich sandwich, String meat) {
         while (true) {
