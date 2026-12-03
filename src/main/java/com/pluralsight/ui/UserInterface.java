@@ -5,6 +5,8 @@ import com.pluralsight.models.Sandwich;
 import com.pluralsight.models.Drink;
 import com.pluralsight.models.Chips;
 import com.pluralsight.util.ReceiptWriter;
+import com.pluralsight.models.BLT;
+import com.pluralsight.models.PhillyCheeseSteak;
 
 import java.util.Scanner;
 
@@ -74,6 +76,7 @@ public class UserInterface {
             System.out.println("2) Add Drink");
             System.out.println("3) Add Chips");
             System.out.println("4) Checkout");
+            System.out.println("5) Add Signature Sandwich");
             System.out.println("0) Cancel Order");
             System.out.print("Please select an option: ");
 
@@ -99,6 +102,10 @@ public class UserInterface {
                     }
                     break;
 
+                case "5":
+                    addSignatureSandwich(order);
+                    break;
+
                 case "0":
                     System.out.println(RED + "Order canceled." + RESET);
                     ordering = false;
@@ -108,6 +115,41 @@ public class UserInterface {
                     System.out.println(RED + "Invalid option. Please try again." + RESET);
             }
         }
+    }
+
+    // Allow customers to choose a signature sandwich
+    public void addSignatureSandwich(Order order) {
+
+        System.out.println(YELLOW + "\n===== SIGNATURE SANDWICHES =====" + RESET);
+        System.out.println("1) BLT - $10.50");
+        System.out.println("2) Philly Cheese Steak - $10.50");
+        System.out.println("0) Back to Order Menu");
+        System.out.print("Select your sandwich: ");
+
+        String choice = scanner.nextLine();
+
+        // Create a sandwich based on the customer's choice
+        Sandwich sandwich;
+
+        switch (choice) {
+            case "1":
+                sandwich = new BLT();
+                break;
+
+            case "2":
+                sandwich = new PhillyCheeseSteak();
+                break;
+
+            case "0":
+                return;
+
+            default:
+                System.out.println(RED + "Invalid option." + RESET);
+                return;
+        }
+
+// Display the signature sandwich details
+        sandwich.displayDetails();
     }
 
     // Allow the customer to customize a sandwich
