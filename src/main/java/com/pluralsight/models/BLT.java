@@ -1,14 +1,16 @@
 package com.pluralsight.models;
 
-// BLT is a signature sandwich that inherits from Sandwich
+// BLT inherits from Sandwich
 public class BLT extends Sandwich {
 
-    public BLT(String breadType, int size, boolean toasted) {
-        super(breadType, size, toasted);
+    public BLT() {
+        super("White", 8, true);
+
         // Add default BLT ingredients
         addMeat("Bacon");
+        addCheese("Cheddar");
         addRegularTopping("Lettuce");
         addRegularTopping("Tomatoes");
-        addSauce("Mayo");
+        addSauce("Ranch");
     }
 }

@@ -186,6 +186,13 @@ public class UserInterface {
                     System.out.println(RED + "Invalid option." + RESET);
             }
         }
+        // Add the completed signature sandwich to the order
+        order.addSandwich(sandwich);
+
+// Display the final sandwich details
+        System.out.println(YELLOW + "\n===== YOUR SIGNATURE SANDWICH =====" + RESET);
+        sandwich.displayDetails();
+        System.out.println(GREEN + "Signature sandwich added successfully!" + RESET);
     }
 
     // Allow the customer to customize a sandwich
