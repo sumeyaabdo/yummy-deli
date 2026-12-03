@@ -29,6 +29,7 @@ concepts I learned during the program.
 - Confirm or cancel an order.
 - Save receipts with the current date and time.
 - Handle invalid customer input and prevent empty orders.
+- Display colored menus, success messages, and error messages for a better user experience.
 
 ## Technologies Used
 
@@ -54,3 +55,20 @@ the src/main/resources/receipts folder.
 The diagram below shows the classes, interface, and relationships used in the Yummy Deli application.
 
 ![Yummy Deli UML Class Diagram](screenshots/uml-class-diagram.png)
+
+## Application Screenshots
+
+### Welcome Screen
+![Welcome Screen](screenshots/welcome-screen.png)
+
+### Order Menu
+![Order Menu](screenshots/order-menu.png)
+
+### Sandwich Customization
+![Sandwich Customization](screenshots/sandwich-customization.png)
+
+### Checkout and Order Summary
+![Order Summary](screenshots/order-summary.png)
+
+### Generated Receipt
+![Generated Receipt](screenshots/generated-receipt.png)
