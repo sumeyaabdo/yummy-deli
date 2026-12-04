@@ -194,5 +194,31 @@ public class Sandwich implements OrderItem {
         return sides;
     }
 
+    // Remove meat from the sandwich
+    public void removeMeat(String meat) {
+        meats.remove(meat);
+        extraMeats.remove(meat);
+    }
+
+    // Remove cheese from the sandwich
+    public void removeCheese(String cheese) {
+        cheeses.remove(cheese);
+        extraCheeses.remove(cheese);
+    }
+
+    // Remove a regular topping
+    public void removeRegularTopping(String topping) {
+        regularToppings.remove(topping);
+    }
+
+    // Remove a sauce
+    public void removeSauce(String sauce) {
+        sauces.remove(sauce);
+    }
+
+    // Remove a side
+    public void removeSide(String side) {
+        sides.remove(side);
+    }
 
 }

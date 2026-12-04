@@ -30,6 +30,10 @@ concepts I learned during the program.
 - Save receipts with the current date and time.
 - Handle invalid customer input and prevent empty orders.
 - Display colored menus, success messages, and error messages for a better user experience.
+- Signature sandwiches: BLT and Philly Cheese Steak.
+- Customers can add or remove toppings from signature sandwiches.
+- Sandwich prices automatically update based on customization.
+- Signature sandwiches use inheritance to reuse the Sandwich class.
 
 ## Technologies Used
 
@@ -72,3 +76,7 @@ The diagram below shows the classes, interface, and relationships used in the Yu
 
 ### Generated Receipt
 ![Generated Receipt](screenshots/generated-receipt.png)
+
+### Signature Sandwich
+
+![Signature Sandwich](screenshots/signature-sandwich.png)
